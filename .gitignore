@@ -15,5 +15,3 @@ local.properties
 # Build output
 build/
 
-# University report, kept local
-docs/*.docx
