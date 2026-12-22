@@ -1,0 +1,200 @@
+<resources>
+    <string name="app_name">TrailPack</string>
+    <string name="tagline">Camping gear, rented by the night.</string>
+
+    <!-- Login / register -->
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Log in to see your gear and your trips.</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="confirm_password">Confirm password</string>
+    <string name="full_name">Full name</string>
+    <string name="phone">Phone number</string>
+    <string name="remember_email">Remember my email</string>
+    <string name="log_in">Log in</string>
+    <string name="no_account">New here?</string>
+    <string name="create_account">Create an account</string>
+    <string name="register_title">Create your account</string>
+    <string name="register_subtitle">It takes a minute. You only need this once.</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_gear">Gear</string>
+    <string name="nav_trips">My trips</string>
+    <string name="nav_selling">Selling</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Home -->
+    <string name="home_question">Where are we camping?</string>
+    <string name="search_hint">Search tents, stoves, chairs…</string>
+    <string name="gear_section">Gear you can rent</string>
+    <string name="weather_loading">Checking the sky…</string>
+    <string name="weather_error">Can\'t reach the weather service right now.</string>
+    <string name="try_again">Try again</string>
+    <string name="change_campsite">Choose a campsite</string>
+    <string name="no_gear_found">Nothing matches that. Try another word.</string>
+    <string name="per_night">/ night</string>
+    <string name="open_bag">Open your bag</string>
+
+    <!-- Detail -->
+    <string name="add_to_bag">Add to bag</string>
+    <string name="quantity">Quantity</string>
+    <string name="rent_now">Rent now</string>
+    <string name="added_to_bag">Added to your bag</string>
+    <string name="view_bag">View bag</string>
+    <string name="back">Back</string>
+    <string name="capacity">Size</string>
+    <string name="weight">Weight</string>
+    <string name="in_stock">In stock</string>
+    <string name="about_gear">About this gear</string>
+    <string name="how_it_works">How renting works</string>
+    <string name="how_it_works_body">Pick your dates and pay the seller by bank transfer within 24 hours, or choose cash at pickup. Collect the gear on your first day and bring it back on the last. The seller checks it and returns your deposit. Cancel any time before pickup for a full refund.</string>
+
+    <string name="edit_listing">Edit listing</string>
+    <string name="new_bag_title">Start a new bag?</string>
+    <string name="start_new_bag">Start new bag</string>
+
+    <!-- Bag -->
+    <string name="your_bag">Your bag</string>
+    <string name="bag_empty_title">Your bag is empty</string>
+    <string name="bag_empty_body">Add a tent, a stove or a chair and they\'ll show up here.</string>
+    <string name="browse_gear">Browse gear</string>
+    <string name="per_night_total">Rent per night</string>
+    <string name="deposit_total">Refundable deposit</string>
+    <string name="plan_trip">Plan the trip</string>
+    <string name="remove">Remove</string>
+    <string name="decrease">Decrease</string>
+    <string name="increase">Increase</string>
+
+    <!-- Checkout -->
+    <string name="trip_details">Trip details</string>
+    <string name="campsite">Campsite</string>
+    <string name="dates">Dates</string>
+    <string name="pick_dates">Pick your dates</string>
+    <string name="payment">How you\'ll pay</string>
+    <string name="pay_cash">Cash at pickup, seller accepts first</string>
+    <string name="pay_qr">Bank transfer or DuitNow, upload the receipt</string>
+    <string name="summary">Summary</string>
+    <string name="total_at_pickup">Total</string>
+    <string name="confirm_booking">Confirm booking</string>
+    <string name="choose_dates_first">Pick your dates first</string>
+    <string name="forecast_for_trip">Weather on your first day</string>
+    <string name="forecast_not_yet">The forecast only covers the next 7 days. Check again closer to the trip.</string>
+
+    <!-- Success -->
+    <string name="booked_title">You\'re booked!</string>
+    <string name="booked_body">Show this booking number to the seller when you pick up your gear.</string>
+    <string name="see_my_trips">See my trips</string>
+    <string name="back_home">Back to gear</string>
+
+    <!-- Trips -->
+    <string name="trips_title">My trips</string>
+    <string name="trips_empty_title">No trips yet</string>
+    <string name="trips_empty_body">Your bookings will show up here once you rent something.</string>
+    <string name="cancel_booking">Cancel booking</string>
+    <string name="mark_returned">Mark as returned</string>
+    <string name="cancel_confirm_title">Cancel this booking?</string>
+    <string name="cancel_confirm_body">Your gear will go back on the shelf for other campers.</string>
+    <string name="keep_it">Keep it</string>
+
+    <!-- Selling -->
+    <string name="selling_title">Selling</string>
+    <string name="selling_subtitle">Rent out the gear you\'re not using</string>
+    <string name="listings">Listings</string>
+    <string name="orders">Orders</string>
+    <string name="active_orders">Active orders</string>
+    <string name="earned">Earned</string>
+    <string name="list_an_item">List an item</string>
+    <string name="listings_empty_title">Nothing listed yet</string>
+    <string name="listings_empty_body">Got a tent or a stove sitting at home? List it and earn from every trip.</string>
+    <string name="orders_empty_title">No orders yet</string>
+    <string name="orders_empty_body">When someone rents your gear, the booking shows up here.</string>
+    <string name="cancel_order">Cancel order</string>
+    <string name="cancel_order_title">Cancel this order?</string>
+    <string name="cancel_order_body">The renter will see the booking as cancelled.</string>
+    <string name="call_renter">Call</string>
+    <string name="status_live">Live</string>
+    <string name="status_hidden">Hidden</string>
+
+    <!-- Add / edit listing -->
+    <string name="new_listing">List an item</string>
+    <string name="add_photo">Add a photo</string>
+    <string name="change_photo">Tap to change the photo</string>
+    <string name="gear_name">Name of the gear</string>
+    <string name="category">Category</string>
+    <string name="price_per_night">Price / night</string>
+    <string name="deposit_rm">Deposit</string>
+    <string name="stock_units">Units</string>
+    <string name="size_hint">Size, e.g. Sleeps 2</string>
+    <string name="weight_hint">Weight</string>
+    <string name="pickup_area">Pickup area</string>
+    <string name="pickup_area_hint">e.g. Bangi, Selangor</string>
+    <string name="description">Description</string>
+    <string name="show_in_catalogue">Show in the catalogue</string>
+    <string name="show_in_catalogue_desc">Turn off to hide it without deleting</string>
+    <string name="publish_listing">Publish listing</string>
+    <string name="delete_listing">Remove listing</string>
+    <string name="delete_listing_title">Remove this listing?</string>
+    <string name="delete_listing_body">It leaves the catalogue and every bag it is in. Past orders keep their records.</string>
+    <string name="delete">Remove</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profile</string>
+    <string name="edit">Edit</string>
+    <string name="edit_profile">Edit profile</string>
+    <string name="save">Save changes</string>
+    <string name="trips_count">Trips</string>
+    <string name="nights_out">Nights out</string>
+    <string name="spent">Spent on rent</string>
+    <string name="settings">Settings</string>
+    <string name="return_reminders">Return reminders</string>
+    <string name="return_reminders_desc">A notification the day before your gear is due</string>
+    <string name="favourite_campsite">Favourite campsite</string>
+    <string name="test_reminder">Send a test reminder</string>
+    <string name="test_reminder_desc">Arrives in about 5 seconds</string>
+    <string name="photo_credits">Photo credits</string>
+    <string name="about_app">About TrailPack</string>
+    <string name="log_out">Log out</string>
+    <string name="log_out_confirm">Log out of TrailPack?</string>
+    <string name="close">Close</string>
+
+    <!-- Notifications -->
+    <string name="channel_reminders">Return reminders</string>
+    <string name="channel_reminders_desc">Tells you a day before your rented gear is due back</string>
+    <string name="out_of_service">Units out of service</string>
+    <string name="out_of_service_hint">Broken or being fixed. Renters can\'t book these.</string>
+    <string name="pickup_place">Pickup place</string>
+    <string name="add_place">Add a pickup place</string>
+    <string name="pin_here">Pickup spot</string>
+    <string name="search_address">Search an address or area</string>
+    <string name="use_my_location">Use my location</string>
+    <string name="osm_credit">© OpenStreetMap contributors</string>
+    <string name="move_the_map">Move the map so the pin sits on the pickup spot.</string>
+    <string name="place_name">Place name</string>
+    <string name="place_name_hint">What renters see, e.g. Home, Seksyen 9</string>
+    <string name="full_address">Full address</string>
+    <string name="pickup_notes">Pickup notes (optional)</string>
+    <string name="show_exact">Show the exact spot before booking</string>
+    <string name="show_exact_hint">Off: renters see only the area and a rough distance. The exact address appears once their booking is confirmed.</string>
+    <string name="save_place">Save place</string>
+    <string name="use_this_place">Use this place</string>
+    <string name="shop_settings">Shop</string>
+    <string name="setup_title">Rent out your gear</string>
+    <string name="setup_body">Set up a shop once: your shop name, where renters pay you, and where they collect the gear. It takes about two minutes.</string>
+    <string name="setup_button">Set up my shop</string>
+    <string name="your_shop">Your shop</string>
+    <string name="shop_name">Shop name</string>
+    <string name="shop_about">About your gear (optional)</string>
+    <string name="where_you_get_paid">Where renters pay you</string>
+    <string name="where_you_get_paid_body">Renters transfer to this account and upload the receipt. You check your bank, then confirm the booking.</string>
+    <string name="bank_name">Bank or e-wallet</string>
+    <string name="account_name">Account holder name</string>
+    <string name="account_number">Account number</string>
+    <string name="pickup_places">Pickup places</string>
+    <string name="how_renting_works">How renting works</string>
+    <string name="agree_rules">I\'ll follow these rules</string>
+    <string name="open_shop">Open my shop</string>
+    <string name="gear_near_you">Gear near you</string>
+    <string name="nearby_hint">Tap a pin to see what\'s for rent there. Shaded circles are rough spots: the exact address shows after your booking is confirmed.</string>
+    <string name="near_me">Near me</string>
+    <string name="map">Map</string>
+</resources>

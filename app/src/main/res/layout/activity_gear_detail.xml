@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="120dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:id="@+id/ivGear"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:contentDescription="@null"
+                    android:scaleType="centerCrop"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:src="@drawable/gear_tent_dome" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="-24dp"
+                android:background="@drawable/bg_sheet"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/screen_margin"
+                android:paddingTop="24dp"
+                android:paddingEnd="@dimen/screen_margin">
+
+                <TextView
+                    android:id="@+id/tvCategory"
+                    style="@style/Widget.TrailPack.Pill"
+                    tools:text="Tents" />
+
+                <TextView
+                    android:id="@+id/tvName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:textAppearance="@style/TextAppearance.TrailPack.Title"
+                    tools:text="Dome tent (2 person)" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="bottom"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvPrice"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/manrope_bold"
+                        android:fontFeatureSettings="tnum"
+                        android:letterSpacing="-0.02"
+                        android:textColor="@color/accent"
+                        android:textSize="30sp"
+                        tools:text="RM 25" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_marginBottom="5dp"
+                        android:text="@string/per_night"
+                        android:textAppearance="@style/TextAppearance.TrailPack.Small" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvDeposit"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textAppearance="@style/TextAppearance.TrailPack.Small"
+                    tools:text="Plus RM 50 refundable deposit" />
+
+                <!-- Three specs in one divided card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp">
+
+                    <LinearLayout
+                        android:id="@+id/llSpecs"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:divider="@drawable/divider_vertical"
+                        android:orientation="horizontal"
+                        android:showDividers="middle" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Who listed this gear and where to pick it up -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="14dp">
+
+                        <TextView
+                            android:id="@+id/tvSellerInitials"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_avatar"
+                            android:fontFamily="@font/manrope_bold"
+                            android:gravity="center"
+                            android:textColor="@color/accent_ink"
+                            android:textSize="15sp"
+                            tools:text="TH" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvSellerName"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="@style/TextAppearance.TrailPack.Label"
+                                tools:text="Listed by TrailPack Hub" />
+
+                            <TextView
+                                android:id="@+id/tvPickupArea"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:drawablePadding="4dp"
+                                android:gravity="center_vertical"
+                                android:textAppearance="@style/TextAppearance.TrailPack.Small"
+                                app:drawableStartCompat="@drawable/ic_location_on"
+                                app:drawableTint="@color/muted"
+                                tools:text="Pickup in Bangi, Selangor" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="@string/about_gear"
+                    android:textAppearance="@style/TextAppearance.TrailPack.Section" />
+
+                <TextView
+                    android:id="@+id/tvDescription"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:lineSpacingMultiplier="1.3"
+                    android:textAppearance="@style/TextAppearance.TrailPack.Body"
+                    tools:text="Easy two-pole dome..." />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="@string/how_it_works"
+                    android:textAppearance="@style/TextAppearance.TrailPack.Section" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_soft_box"
+                    android:backgroundTint="@color/cat_tents_bg"
+                    android:lineSpacingMultiplier="1.3"
+                    android:padding="14dp"
+                    android:text="@string/how_it_works_body"
+                    android:textColor="@color/cat_tents_ink"
+                    android:textSize="15sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Back button floats on the photo -->
+    <ImageButton
+        android:id="@+id/btnBack"
+        style="@style/Widget.TrailPack.RoundIcon"
+        android:layout_margin="16dp"
+        android:contentDescription="@string/back"
+        android:elevation="2dp"
+        android:src="@drawable/ic_arrow_back"
+        app:tint="@color/ink" />
+
+    <!-- Bottom bar: two actions, like a shopping app -->
+    <LinearLayout
+        android:id="@+id/bottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bg_bottom_bar"
+        android:elevation="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/screen_margin"
+        android:paddingTop="14dp"
+        android:paddingEnd="@dimen/screen_margin"
+        android:paddingBottom="14dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAddToBag"
+            style="@style/Widget.TrailPack.Button.Soft"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:backgroundTint="@color/accent_soft"
+            android:text="@string/add_to_bag"
+            android:textColor="@color/accent_ink"
+            app:icon="@drawable/ic_shopping_bag"
+            app:iconGravity="textStart"
+            app:iconSize="20dp"
+            app:iconTint="@color/accent_ink" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRentNow"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:text="@string/rent_now" />
+
+        <!-- Shown instead of the two buttons when this is my own listing -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnEditListing"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/edit_listing"
+            android:visibility="gone"
+            app:icon="@drawable/ic_edit"
+            app:iconGravity="textStart"
+            app:iconSize="20dp" />
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Surfaces -->
+    <color name="ground">#F3F5F7</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_alt">#F0F2F4</color>
+    <color name="rule">#EEF0F2</color>
+    <color name="control">#D6D9DD</color>
+
+    <!-- Text -->
+    <color name="ink">#1B1D1F</color>
+    <color name="muted">#5C6064</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+
+    <!-- Campfire orange: the one action colour -->
+    <color name="accent">#D9480F</color>
+    <color name="accent_soft">#FFE8D9</color>
+    <color name="accent_ink">#7A2A05</color>
+
+    <!-- Status -->
+    <color name="positive">#2F7A45</color>
+    <color name="negative">#C41C29</color>
+    <color name="pill_positive_bg">#DCFAE5</color>
+    <color name="pill_positive_ink">#04250E</color>
+    <color name="pill_negative_bg">#FFEDEA</color>
+    <color name="pill_negative_ink">#831C1E</color>
+    <color name="pill_warning_bg">#FFF4D6</color>
+    <color name="pill_warning_ink">#7A4A00</color>
+    <color name="pill_neutral_bg">#EEF1F4</color>
+    <color name="pill_neutral_ink">#3A3D40</color>
+
+    <!-- Gear categories: pale background + dark text of the same colour -->
+    <color name="cat_tents_bg">#DDF5E3</color>
+    <color name="cat_tents_ink">#14532D</color>
+    <color name="cat_sleep_bg">#DCF1FF</color>
+    <color name="cat_sleep_ink">#0A3A80</color>
+    <color name="cat_kitchen_bg">#FFE8D6</color>
+    <color name="cat_kitchen_ink">#8A3A06</color>
+    <color name="cat_camp_bg">#FFF3C4</color>
+    <color name="cat_camp_ink">#6B4E00</color>
+</resources>
