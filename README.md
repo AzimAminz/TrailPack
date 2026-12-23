@@ -119,7 +119,7 @@ From the terminal:
 ```bash
 ./gradlew assembleDebug                # APK in app/build/outputs/apk/debug/
 ./gradlew testDebugUnitTest            # 20 unit tests
-./gradlew connectedDebugAndroidTest    # 17 database tests, needs an emulator or phone
+./gradlew connectedDebugAndroidTest    # 20 database tests, needs an emulator or phone
 ```
 
 On first launch the app adds two sample shops and 13 items. Register any account to rent. To see the seller side, log in as `hub@trailpack.my` or `ridzuan@trailpack.my` with the password `camping123`. Passwords are stored as salted PBKDF2 hashes.

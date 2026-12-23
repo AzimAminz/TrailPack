@@ -39,6 +39,7 @@
     <string name="add_to_bag">Add to bag</string>
     <string name="quantity">Quantity</string>
     <string name="rent_now">Rent now</string>
+    <string name="not_available_now">Not available right now</string>
     <string name="added_to_bag">Added to your bag</string>
     <string name="view_bag">View bag</string>
     <string name="back">Back</string>

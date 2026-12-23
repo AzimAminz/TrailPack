@@ -11,6 +11,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.os.BundleCompat
+import androidx.core.widget.doAfterTextChanged
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -46,6 +48,13 @@ class MapPickerActivity : AppCompatActivity() {
     private lateinit var map: MapView
     private var area = ""
     private var returnOnly = false
+
+    // Where the pin was when the address was filled in, and who filled it in.
+    // Without this the pin can move to another town while the old address stays.
+    private var addressPin: GeoPoint? = null
+    private var addressFromMap = false
+    private var fillingAddress = false
+    private var foundAtPin: FoundPlace? = null
 
     private val askLocation = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted ->
         if (granted.values.any { it }) findMe() else toast("Location is off for TrailPack. Search or move the map instead.")
@@ -94,20 +103,27 @@ class MapPickerActivity : AppCompatActivity() {
         // Step 4: GPS button
         findViewById<View>(R.id.fabGps).setOnClickListener { askForLocation() }
 
+        // The seller typed in the address box: from now on it is theirs, not the map's
+        text(R.id.etAddress).doAfterTextChanged {
+            if (fillingAddress) return@doAfterTextChanged
+            addressFromMap = false
+            addressPin = pin()
+        }
+
         // Step 5: editing an existing place?
         val placeId = intent.getIntExtra(EXTRA_PLACE_ID, 0)
         viewModel.load(placeId)
         viewModel.place.observe(this) { place ->
             if (place == null || savedInstanceState != null) return@observe
             text(R.id.etPlaceName).setText(place.name)
-            text(R.id.etAddress).setText(place.address)
+            setAddress(place.address, GeoPoint(place.latitude, place.longitude), fromMap = false)
             text(R.id.etInstructions).setText(place.instructions)
             findViewById<MaterialSwitch>(R.id.switchExact).isChecked = place.showExact
             area = place.area
             map.controller.setCenter(GeoPoint(place.latitude, place.longitude))
         }
 
-        findViewById<MaterialButton>(R.id.btnSavePlace).setOnClickListener { save() }
+        findViewById<MaterialButton>(R.id.btnSavePlace).setOnClickListener { checkAndSave() }
 
         viewModel.message.observe(this) { message ->
             if (message == null) return@observe
@@ -127,24 +143,63 @@ class MapPickerActivity : AppCompatActivity() {
         map.onPause()
     }
 
+    // Rotating the phone builds the screen again, so remember the pin and where the address came from
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putParcelable("pin", pin())
+        outState.putParcelable("addressPin", addressPin)
+        outState.putBoolean("addressFromMap", addressFromMap)
+        outState.putString("area", area)
+    }
+
+    override fun onRestoreInstanceState(savedInstanceState: Bundle) {
+        super.onRestoreInstanceState(savedInstanceState)
+        BundleCompat.getParcelable(savedInstanceState, "pin", GeoPoint::class.java)?.let { map.controller.setCenter(it) }
+        addressPin = BundleCompat.getParcelable(savedInstanceState, "addressPin", GeoPoint::class.java)
+        addressFromMap = savedInstanceState.getBoolean("addressFromMap")
+        area = savedInstanceState.getString("area").orEmpty()
+    }
+
     private fun text(id: Int): TextInputEditText = findViewById(id)
+
+    private fun pin() = GeoPoint(map.mapCenter.latitude, map.mapCenter.longitude)
+
+    // Has the pin left the spot this address was filled in for?
+    private fun pinMovedAway(): Boolean {
+        val from = addressPin ?: return false
+        return from.distanceToAsDouble(pin()) > SAME_PLACE_METRES
+    }
+
+    private fun setAddress(address: String, at: GeoPoint, fromMap: Boolean) {
+        fillingAddress = true
+        text(R.id.etAddress).setText(address)
+        fillingAddress = false
+        addressPin = at
+        addressFromMap = fromMap
+    }
 
     private fun lookUpCentre() {
         val centre = map.mapCenter
+        foundAtPin = null
         findViewById<TextView>(R.id.tvFound).text = getString(R.string.move_the_map)
         viewModel.lookUp(centre.latitude, centre.longitude)
     }
 
-    // Fill in the address, but never overwrite what the seller already typed
+    // Fill in the address, but never overwrite what the seller already typed.
+    // An address the map filled in earlier is replaced (or cleared) once the pin has moved away.
     private fun showFound(found: FoundPlace?) {
+        foundAtPin = found
         val tvFound = findViewById<TextView>(R.id.tvFound)
+        val outdated = addressFromMap && pinMovedAway()
         if (found == null) {
             tvFound.text = "Couldn't find the address here. Type it in below."
+            if (pinMovedAway()) area = ""
+            if (outdated) setAddress("", pin(), fromMap = true)
             return
         }
         tvFound.text = found.label
         area = found.area
-        if (text(R.id.etAddress).text.isNullOrBlank()) text(R.id.etAddress).setText(found.label)
+        if (outdated || text(R.id.etAddress).text.isNullOrBlank()) setAddress(found.label, pin(), fromMap = true)
     }
 
     private fun showResults(list: List<FoundPlace>) {
@@ -154,7 +209,7 @@ class MapPickerActivity : AppCompatActivity() {
                 val chosen = list[which]
                 map.controller.animateTo(GeoPoint(chosen.lat, chosen.lng))
                 area = chosen.area
-                text(R.id.etAddress).setText(chosen.label)
+                setAddress(chosen.label, GeoPoint(chosen.lat, chosen.lng), fromMap = true)
             }
             .setNegativeButton(R.string.close, null)
             .show()
@@ -182,6 +237,31 @@ class MapPickerActivity : AppCompatActivity() {
                 map.controller.animateTo(GeoPoint(location.latitude, location.longitude))
             }
             .show()
+    }
+
+    // The address and the pin are saved together, so ask when they may not be the same spot
+    private fun checkAndSave() {
+        if (text(R.id.etAddress).text.isNullOrBlank() || !pinMovedAway()) {
+            save()
+            return
+        }
+        val found = foundAtPin
+        val dialog = MaterialAlertDialogBuilder(this)
+            .setTitle("Is the address still right?")
+            .setMessage(
+                "You moved the pin after this address was filled in:\n\n${text(R.id.etAddress).text}" +
+                    if (found != null) "\n\nThe pin is now at:\n\n${found.label}" else ""
+            )
+            .setNegativeButton("Keep my address") { _, _ -> save() }
+        if (found != null) {
+            dialog.setPositiveButton("Use the pin's address") { _, _ ->
+                setAddress(found.label, pin(), fromMap = true)
+                save()
+            }
+        } else {
+            dialog.setPositiveButton("Change it", null)
+        }
+        dialog.show()
     }
 
     private fun save() {
@@ -217,5 +297,8 @@ class MapPickerActivity : AppCompatActivity() {
     companion object {
         const val EXTRA_PLACE_ID = "place_id"
         const val EXTRA_RETURN_ONLY = "return_only"
+
+        // Small nudges of the pin (the gate instead of the house) keep the same address
+        private const val SAME_PLACE_METRES = 100.0
     }
 }

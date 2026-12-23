@@ -10,6 +10,7 @@ import com.trailpack.app.data.model.CartItem
 import com.trailpack.app.data.model.Gear
 import com.trailpack.app.data.model.User
 import com.trailpack.app.data.repository.BookingRepository
+import com.trailpack.app.data.repository.CartRepository
 import com.trailpack.app.data.repository.GearRepository
 import com.trailpack.app.data.repository.Outcome
 import com.trailpack.app.data.repository.ReturnForm
@@ -23,6 +24,7 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -286,5 +288,28 @@ class BookingRepositoryTest {
         assertTrue(gearRepo.updateListing(gear.copy(stock = 2), seller) is Outcome.Refused)
         // Another seller can't touch it at all
         assertTrue(gearRepo.updateListing(gear.copy(name = "Mine now"), 2) is Outcome.Refused)
+    }
+
+    // ----- No units to lend -----
+
+    @Test
+    fun allUnitsOutOfService_cannotGoInTheBag() = runBlocking {
+        val cart = CartRepository(db.cartDao())
+        assertFalse(cart.addToCart(renterA, singleTent, 1, 0))
+        assertTrue(db.cartDao().getCartLinesOnce(renterA).isEmpty())
+        assertTrue(cart.addToCart(renterA, singleTent, 1, 1))
+    }
+
+    @Test
+    fun allUnitsOutOfService_cannotBeBooked() = runBlocking {
+        val gear = db.gearDao().getGearByIdOnce(chairs)!!
+        db.gearDao().updateGear(gear.copy(unavailableUnits = gear.stock))
+        assertTrue(book(renterA, chairs, 1, 1, 3) is Outcome.Refused)
+    }
+
+    // A bag saved by the old version may still hold a line with 0 units
+    @Test
+    fun lineWithZeroUnits_cannotBeBooked() = runBlocking {
+        assertTrue(book(renterA, chairs, 0, 1, 3) is Outcome.Refused)
     }
 }

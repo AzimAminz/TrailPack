@@ -48,7 +48,7 @@ class BookingDetailActivity : AppCompatActivity() {
     private val viewModel: BookingDetailViewModel by viewModels()
     private var current: SellerOrder? = null
     private var items: List<BookingItem> = emptyList()
-    private var receiptSheet: BottomSheetDialog? = null
+    private var openSheet: BottomSheetDialog? = null
 
     private val pickReceipt = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) viewModel.pickReceipt(uri)
@@ -86,13 +86,19 @@ class BookingDetailActivity : AppCompatActivity() {
 
         viewModel.message.observe(this) { message ->
             if (message == null) return@observe
-            Snackbar.make(findViewById(R.id.bottomBar), message, Snackbar.LENGTH_LONG)
-                .setAnchorView(R.id.bottomBar)
-                .show()
+            showMessage(message)
             viewModel.messageShown()
         }
 
         findViewById<MaterialButton>(R.id.btnCancel).setOnClickListener { askReason(getString(R.string.cancel_booking), "Cancel booking") { viewModel.cancel(it) } }
+    }
+
+    // A sheet is its own window on top of this screen, so while one is open
+    // the message has to be shown inside the sheet or nobody sees it
+    private fun showMessage(message: String) {
+        val button = openSheet?.takeIf { it.isShowing }?.findViewById<View>(R.id.btnSheetSubmit)
+        val anchor = button ?: findViewById(R.id.bottomBar)
+        Snackbar.make(anchor, message, Snackbar.LENGTH_LONG).setAnchorView(anchor).show()
     }
 
     private fun isSeller(b: Rental) = viewModel.myId == b.sellerId
@@ -348,7 +354,6 @@ class BookingDetailActivity : AppCompatActivity() {
         val sheet = BottomSheetDialog(this)
         val view = layoutInflater.inflate(R.layout.sheet_receipt, null)
         sheet.setContentView(view)
-        receiptSheet = sheet
 
         val etAmount = view.findViewById<TextInputEditText>(R.id.etAmount)
         etAmount.setText(Format.plain(b.totalDue))
@@ -377,7 +382,6 @@ class BookingDetailActivity : AppCompatActivity() {
         }
         sheet.setOnDismissListener {
             viewModel.pickedReceipt.removeObserver(observer)
-            receiptSheet = null
         }
         openFully(sheet, view)
     }
@@ -457,6 +461,7 @@ class BookingDetailActivity : AppCompatActivity() {
         content.applySystemBarsPadding(top = false)
         sheet.behavior.state = com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_EXPANDED
         sheet.behavior.skipCollapsed = true
+        openSheet = sheet
         sheet.show()
     }
 
