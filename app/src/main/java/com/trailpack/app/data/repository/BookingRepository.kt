@@ -105,6 +105,9 @@ class BookingRepository(
             for (line in lines) {
                 val gear = gearDao.getGearByIdOnce(line.gearId)
                 if (gear == null || gear.isArchived || !gear.isListed) throw RuleBroken("${line.name} is no longer listed")
+                if (gear.usableUnits <= 0) throw RuleBroken("${gear.name} is not available right now")
+                // A line with 0 units would pass the check below and make an empty RM 0 booking
+                if (line.quantity <= 0) throw RuleBroken("Choose at least 1 × ${gear.name}")
                 val free = Availability.unitsFree(gear.usableUnits, activeHolds(gear.id, null), start, end)
                 if (line.quantity > free) {
                     throw RuleBroken(

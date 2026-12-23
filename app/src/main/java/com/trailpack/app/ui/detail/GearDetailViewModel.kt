@@ -36,6 +36,10 @@ class GearDetailViewModel(application: Application) : AndroidViewModel(applicati
     private val _otherSeller = MutableLiveData<String?>()
     val otherSeller: LiveData<String?> = _otherSeller
 
+    // Fires when the seller has no unit left to lend
+    private val _soldOut = MutableLiveData(false)
+    val soldOut: LiveData<Boolean> = _soldOut
+
     // The action that is waiting for the "Start a new bag?" answer
     private var pendingAction: BagAction? = null
 
@@ -68,8 +72,7 @@ class GearDetailViewModel(application: Application) : AndroidViewModel(applicati
                 return@launch
             }
             // Step 2: save it
-            cartRepository.addToCart(userId, gear.id, _quantity.value ?: 1, gear.usableUnits)
-            _done.value = action
+            save(gear, action)
         }
     }
 
@@ -78,10 +81,18 @@ class GearDetailViewModel(application: Application) : AndroidViewModel(applicati
         val action = pendingAction ?: return
         viewModelScope.launch {
             cartRepository.clearCart(userId)
-            cartRepository.addToCart(userId, gear.id, _quantity.value ?: 1, gear.usableUnits)
+            save(gear, action)
             pendingAction = null
-            _done.value = action
         }
+    }
+
+    private suspend fun save(gear: Gear, action: BagAction) {
+        val added = cartRepository.addToCart(userId, gear.id, _quantity.value ?: 1, gear.usableUnits)
+        if (added) _done.value = action else _soldOut.value = true
+    }
+
+    fun soldOutHandled() {
+        _soldOut.value = false
     }
 
     fun otherSellerHandled() {

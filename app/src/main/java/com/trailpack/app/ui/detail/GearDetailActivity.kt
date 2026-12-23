@@ -90,6 +90,14 @@ class GearDetailActivity : AppCompatActivity() {
             }
             viewModel.doneHandled()
         }
+
+        viewModel.soldOut.observe(this) { soldOut ->
+            if (!soldOut) return@observe
+            Snackbar.make(findViewById(R.id.bottomBar), R.string.not_available_now, Snackbar.LENGTH_LONG)
+                .setAnchorView(R.id.bottomBar)
+                .show()
+            viewModel.soldOutHandled()
+        }
     }
 
     private fun showGear(gear: Gear) {
@@ -139,8 +147,14 @@ class GearDetailActivity : AppCompatActivity() {
     // Renters see Add to bag and Rent now. The seller sees Edit listing instead.
     private fun showFooterFor(gear: Gear) {
         val isMine = gear.sellerId == viewModel.userId
-        findViewById<View>(R.id.btnAddToBag).visibility = if (isMine) View.GONE else View.VISIBLE
-        findViewById<View>(R.id.btnRentNow).visibility = if (isMine) View.GONE else View.VISIBLE
+        val canRent = gear.usableUnits > 0
+        val btnAddToBag = findViewById<MaterialButton>(R.id.btnAddToBag)
+        btnAddToBag.visibility = if (isMine) View.GONE else View.VISIBLE
+        findViewById<View>(R.id.btnRentNow).visibility = if (isMine || !canRent) View.GONE else View.VISIBLE
+        // Every unit is out of service: one faded button instead of the two actions
+        btnAddToBag.isEnabled = canRent
+        btnAddToBag.alpha = if (canRent) 1f else 0.6f
+        btnAddToBag.setText(if (canRent) R.string.add_to_bag else R.string.not_available_now)
         findViewById<View>(R.id.btnEditListing).visibility = if (isMine) View.VISIBLE else View.GONE
     }
 

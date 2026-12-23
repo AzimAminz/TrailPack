@@ -138,7 +138,7 @@ An overdue booking keeps covering days up to today, so the next renter is refuse
 ## 11. Tests
 
 - Unit tests (`app/src/test`): `AvailabilityTest`, `BookingRulesTest`, `PriceCalculatorTest`, `ListingValidatorTest`, 20 tests in total.
-- Device tests (`app/src/androidTest/BookingRepositoryTest`): 17 tests on a real in-memory Room database. They cover parallel bookings on a single unit, multi-unit totals, the return-day boundary, repeated requests, price snapshots, double verify, the wrong person verifying, duplicate receipts, hold expiry, rejected receipts, cancel and refund, cash handover, damaged returns, late returns, and listing changes.
+- Device tests (`app/src/androidTest/BookingRepositoryTest`): 20 tests on a real in-memory Room database. They cover parallel bookings on a single unit, multi-unit totals, the return-day boundary, repeated requests, price snapshots, double verify, the wrong person verifying, duplicate receipts, hold expiry, rejected receipts, cancel and refund, cash handover, damaged returns, late returns, listing changes, and gear with no usable units.
 
 Run them with `./gradlew testDebugUnitTest` and `./gradlew connectedDebugAndroidTest` (needs an emulator or phone).
 
